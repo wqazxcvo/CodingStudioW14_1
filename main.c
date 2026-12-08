@@ -77,6 +77,7 @@ void editRoom(struct Record* p[], int n){
   char name[20];
   struct Record* rp; // 수정할 레코드 구조체의 포인터값
   int i, found=0, newroom;
+  int count;
 
   printf("호실 변경하려는 학생 이름은? >> ");
   scanf("%s", name);
@@ -90,10 +91,31 @@ void editRoom(struct Record* p[], int n){
   if(found==1){
     printf("이름 성별 학번 호실 벌점\n");
     printf("%s [%c] %d %d %d\n", rp->name, rp->fm, rp->entry, rp->room, rp->point);
-
-    printf("새로운 호실을 입력하시오. >> ");
-    scanf("%d", &newroom); 
-
+    while(1) {
+      printf("새로운 호실을 입력하시오. >> ");
+      scanf("%d", &newroom); 
+      if(newroom == rp-> room) {
+        break;
+      }
+      if(!((newroom >= 101 && newroom <= 115) || (newroom >= 201 && newroom <= 215))) {
+        printf("배정불가(호실오류)\n");
+      }
+      if((rp-> fm == 'F' && newroom >= 200) || (rp-> fm == 'M' && newroom < 200)) {
+        printf("배정불가(층 오류)\n");
+        continue;
+      }
+      count = 0;
+      for(i = 0; i < n; i++) {
+        if(p[i] -> room == newroom) {
+          count++;
+        }
+      }
+      if(count >= 2) {
+        printf("배정불가(인원초과)\n");
+        continue;
+      }
+      break;
+    }
     rp->room = newroom;
     printf("수정완료!\n");
   }
